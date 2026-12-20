@@ -5,7 +5,7 @@
 int main()
 {
     int cost[MAX][MAX], dist[MAX], visited[MAX], parent[MAX];
-    int n, start, dest, i, j, u, min;
+    int i,n,j,u,min start, dest;
     printf("Enter number of nodes: ");
     scanf("%d", &n);
     printf("Enter cost matrix (0 for no connection):\n");
