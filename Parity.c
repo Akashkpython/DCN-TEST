@@ -1,73 +1,54 @@
 #include<stdio.h>
 #include<string.h>
-void main()
+int main()
 {
-    char msg[20], s1[10] = {'1', '0'};
-    int i, op, count = 0;
+    char msg[20],ch;
+    int i,count=0,len,pos;
     printf("*** SENDER ***");
     printf("\nEnter the message:");
-    scanf("%s", &msg);
-    for(i = 0; msg[i] != '\0'; i++)
-    {
-        if(msg[i] == '1')
+    scanf("%s",msg);
+    len=strlen(msg);
+    for(i=0;i<len;i++)
+        if(msg[i]=='1')
             count++;
-    }
-    int len = strlen(msg);
-    if(count % 2 == 0)
+    if(count%2==0)
     {
-        sprintf(msg, "%s%c", msg, s1[0]);
+        strcat(msg,"0");
         printf("Even Parity\n");
-        printf("Message to be Transmitted:%s", msg);
     }
     else
     {
-        sprintf(msg, "%s%c", msg, s1[1]);
+        strcat(msg,"1");
         printf("Odd Parity\n");
-        printf("Message to be Transmitted:%s", msg);
     }
+    printf("Message to be Transmitted:%s",msg);
     printf("\nDo you want to introduce error(y/n):");
-    char ch;
-    int pos;
-    scanf(" %c", &ch);
-    if(ch == 'y')
+    scanf(" %c",&ch);
+    if(ch=='y')
     {
-        x:
         printf("Enter the position:");
-        scanf("%d", &pos);
-        if(len < pos)
+        scanf("%d",&pos);
+        if(pos>=1 && pos<=strlen(msg))
         {
-            printf("\nInvalid position. Please re enter\n");
-            goto x;
+            pos--;
+            if(msg[pos]=='1')
+                msg[pos]='0';
+            else
+                msg[pos]='1';
         }
-
-        pos = pos - 1;
-
-        if(msg[pos] == '1')
-            msg[pos] = '0';
         else
-            msg[pos] = '1';
+            printf("Invalid position");
     }
-    printf("*** RECEIVER ***");
-    printf("\nMessage received at the Receiver:%s", msg);
-    len = strlen(msg);
-    count = 0;
-    for(i = 0; msg[i+1] != '\0'; i++)
-    {
-        if(msg[i] == '1')
+    printf("\n*** RECEIVER ***");
+    printf("\nMessage received at the Receiver:%s",msg);
+    len=strlen(msg);
+    count=0;
+    for(i=0;i<len;i++)
+        if(msg[i]=='1')
             count++;
-    }
-    if(msg[len-1] == '0')
-    {
-        if(count % 2 != 0)
-            printf("\nMESSAGE WITHOUT ERROR");
-        else
-            printf("\nERROR IN MESSAGE");
-    }
-    if(msg[len-1] == '1')
-    {
-        if(count % 2 == 0)
-            printf("\nMESSAGE WITHOUT ERROR");
-        else
-            printf("\nERROR IN MESSAGE");
-    }
+    if(count%2==0)
+        printf("\nMESSAGE WITHOUT ERROR");
+    else
+        printf("\nERROR IN MESSAGE");
+    return 0;
 }

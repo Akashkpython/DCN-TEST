@@ -25,7 +25,7 @@ void bubblesort(int n)
 }
 void main()
 {
-    int i, j, n, num;
+    int i,n,j, num;
     srand((unsigned)time(NULL));
     printf("Enter the number of frames:");
     scanf("%d", &n);

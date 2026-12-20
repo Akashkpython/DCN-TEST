@@ -19,9 +19,11 @@ void insertionsort(int n)
     for(i = 1; i < n; i++)
     {
         temp = p[i];
-        for(j = i - 1; j >= 0 && temp.seqno < p[j].seqno; j--)
+        j=i-1;
+        while(j >= 0 && p[j].seqno > temp.seqno)
         {
             p[j + 1] = p[j];
+            j--;
         }
         p[j + 1] = temp;
     }
@@ -29,7 +31,7 @@ void insertionsort(int n)
 
 void main()
 {
-    int i, j, n, num;
+    int i, n, j, num;
     srand((unsigned)time(NULL));
     printf("Enter the number of frames:");
     scanf("%d", &n);

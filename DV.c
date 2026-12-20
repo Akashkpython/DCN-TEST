@@ -1,46 +1,41 @@
 #include<stdio.h>
-struct node
-{
-    unsigned dist[20];
-    unsigned from[20];
-} rt[10];
+#define INF 999
 int main()
 {
-    int dmat[20][20], n, i, j, k, count;
-    printf("Enter the number of nodes: ");
+    int cost[10][10], dist[10][10],i, n, j, k;
+    printf("Enter number of routers: ");
     scanf("%d", &n);
-    printf("\nEnter the cost matrix:\n");
+    printf("Enter cost matrix :\n");
     for(i = 0; i < n; i++)
     {
         for(j = 0; j < n; j++)
         {
-            scanf("%d", &dmat[i][j]);
-            if(i == j)
-                dmat[i][j] = 0;
-            rt[i].dist[j] = dmat[i][j];
-            rt[i].from[j] = j;
+            scanf("%d", &cost[i][j]);
+            dist[i][j] = cost[i][j];
         }
     }
-    do
+    for(k = 0; k < n; k++)
     {
-        count = 0;
         for(i = 0; i < n; i++)
+        {
             for(j = 0; j < n; j++)
-                for(k = 0; k < n; k++)
-                    if(rt[i].dist[j] > dmat[i][k] + rt[k].dist[j])
-                    {
-                        rt[i].dist[j] = dmat[i][k] + rt[k].dist[j];
-                        rt[i].from[j] = k;
-                        count++;
-                    }
-    } while(count != 0);
+            {
+                if(dist[i][j] > cost[i][k] + dist[k][j])
+                {
+                    dist[i][j] = cost[i][k] + dist[k][j];
+                }
+            }
+        }
+    }
     printf("\nUpdated Routing Tables:\n");
     for(i = 0; i < n; i++)
     {
-        printf("\nRouter %d:\n", i + 1);
-        printf("Destination\tDistance\tNext Hop\n");
+        printf("\nRouter %d:\n", i+1);
+        printf("Destination\tDistance\n");
         for(j = 0; j < n; j++)
-            printf("%d\t\t%u\t\t%d\n",j + 1, rt[i].dist[j], rt[i].from[j] + 1);
+        {
+            printf("%d\t\t%d\n", j+1, dist[i][j]);
+        }
     }
     return 0;
 }
