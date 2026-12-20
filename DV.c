@@ -27,14 +27,14 @@ int main()
             }
         }
     }
-    printf("\nUpdated Routing Tables:\n");
+    printf("Updated Routing Tables:\n");
     for(i = 0; i < n; i++)
     {
-        printf("\nRouter %d:\n", i+1);
-        printf("Destination\tDistance\n");
+        printf("Router %d:\n", i+1);
+        printf("1.Destination 2.Distance\n");
         for(j = 0; j < n; j++)
         {
-            printf("%d\t\t%d\n", j+1, dist[i][j]);
+            printf("%d %d\n", j+1, dist[i][j]);
         }
     }
     return 0;
